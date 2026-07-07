@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    @vite('resources/css/app.css')
+</head>
+<body>
+    <div class="w-full min-h-screen bg-stone-100">
+        <div class="w-full max-w-6xl mx-auto shadow-2xl border rounded-2xl p-4">
+            <form action="{{ URL('/posts') }}" method="get" class="w-7/12">
+            <input type="text" placeholder="search" name="search" class="w-9/12 py-2 ">
+            <button type="submit" class="py-2 px-5 bg-blue-700 text-white">Search</button>
+            </form>
+        </div>
+        @if (count($posts)>0)
+            
+        <table class="w-full max-w-6xl mx-auto my-5 border border-collapse">
+            <tr>
+                <th class="border py-2 text-center">ID</th>
+                <th class="border py-2 text-center">Post title</th>
+                <th class="border py-2 text-center">Post Description</th>
+            </tr>
+            @foreach ($posts as $post)
+                <tr>
+                    <td class="py-1 text-center border">{{ $post->id }}</td>
+                    <td class="py-1 text-center border">{{ $post->title }}</td>
+                    <td class="py-1 text-center border">{{ $post->body }}</td>
+                </tr>
+            @endforeach
+        </table>
+        @endif
+    </div>
+</body>
+</html>
