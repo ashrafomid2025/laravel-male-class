@@ -10,7 +10,7 @@
     <div class="w-full min-h-screen bg-stone-100">
         <div class="w-full max-w-6xl mx-auto shadow-2xl border rounded-2xl p-4">
             <form action="{{ URL('/posts') }}" method="get" class="w-7/12">
-            <input type="text" placeholder="search" name="search" class="w-9/12 py-2 ">
+            <input type="text" placeholder="search" name="search" value="{{ request('search') }}" class="w-9/12 py-2 ">
             <button type="submit" class="py-2 px-5 bg-blue-700 text-white">Search</button>
             </form>
         </div>
@@ -30,6 +30,12 @@
                 </tr>
             @endforeach
         </table>
+
+        <div class="flex w-full justify-center gap-2">
+            {{ $posts->
+        appends(request()->query())->
+            links() }}
+        </div>
         @endif
     </div>
 </body>

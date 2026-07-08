@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\PostRequest;
 use App\Models\Post;
+use Exception;
 use Illuminate\Http\Request;
 
 class PostController extends Controller
@@ -14,16 +16,25 @@ class PostController extends Controller
     {
        $posts =  Post::when($request->search, function($query) use ($request){
         return $query->where('title','LIKE','%'. $request->search.'%');
-       })->get();
-       return view('post', compact('posts'));
+       })->paginate(10);
+       return view('Post', compact('posts'));
     }
 
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(PostRequest $request)
     {
-        //
+        try{
+        Post::create([
+            "title"=> $request->title,
+            "body"=> $request->body
+        ]);
+           return redirect('/posts');
+        }
+        catch(Exception $err){
+            echo $err->getMessage();
+        }
     }
 
     /**
