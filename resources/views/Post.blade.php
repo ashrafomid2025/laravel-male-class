@@ -21,12 +21,20 @@
                 <th class="border py-2 text-center">ID</th>
                 <th class="border py-2 text-center">Post title</th>
                 <th class="border py-2 text-center">Post Description</th>
+                <th class="border py-2 text-center">Image 1</th>
+                <th class="border py-2 text-center">Image 2</th>
+                
             </tr>
             @foreach ($posts as $post)
                 <tr>
                     <td class="py-1 text-center border">{{ $post->id }}</td>
                     <td class="py-1 text-center border">{{ $post->title }}</td>
                     <td class="py-1 text-center border">{{ $post->body }}</td>
+                    @foreach ($post->images as $image)
+                        <td class="py-2 px-3 border">
+                            <img src="{{'storage/'. $image->path }}" class="h-32 w-full object-cover" alt="">
+                        </td>
+                    @endforeach
                 </tr>
             @endforeach
         </table>

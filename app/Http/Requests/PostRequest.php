@@ -24,7 +24,9 @@ class PostRequest extends FormRequest
     {
         return [
             "title"=> "required|string|min:6",
-            "body"=> "required|string|min:15"
+            "body"=> "required|string|min:15",
+            "image1"=> "required|image|mimes:jpg,png,jpeg,gif,svg",
+            "image2"=> "required|image|mimes:jpg,png,jpeg,gif,svg"
         ];
     }
 
