@@ -23,6 +23,7 @@
                 <th class="border py-2 text-center">Post Description</th>
                 <th class="border py-2 text-center">Image 1</th>
                 <th class="border py-2 text-center">Image 2</th>
+                <th class="border py-2 text-center">Delete</th>
                 
             </tr>
             @foreach ($posts as $post)
@@ -35,6 +36,15 @@
                             <img src="{{'storage/'. $image->path }}" class="h-32 w-full object-cover" alt="">
                         </td>
                     @endforeach
+                    <td>
+                        <form action="{{ URL('delete', $post->id) }}" method="post"
+                        onsubmit="return confirm('Are you sure you want to delete this post?')"
+                        >
+                            @method('DELETE')
+                            @csrf
+                            <button type="submit" class="py-2 px-5 bg-red-500 text-white rounded-md">Delete</button>
+                        </form>
+                    </td>
                 </tr>
             @endforeach
         </table>

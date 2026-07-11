@@ -11,3 +11,4 @@ Route::get('/posts', [PostController::class, 'index']);
 
 Route::view('create-post','create-post');
 Route::post('store-post', [PostController::class, 'create']);
+Route::delete('delete/{id}',[PostController::class, 'destroy'] );

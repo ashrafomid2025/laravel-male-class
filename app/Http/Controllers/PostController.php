@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\PostRequest;
+use App\Models\Image;
 use App\Models\Post;
 use Exception;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class PostController extends Controller
 {
@@ -85,5 +87,14 @@ class PostController extends Controller
     public function destroy(string $id)
     {
         //
+       $post =  Post::findOrFail($id);
+       if(count($post->images)>0){
+           foreach($post->images as $image){
+              Storage::disk('public')->delete($image->path);
+              Image::findOrFail($image->id)->delete();
+          }
+       }
+       $post->delete();
+       return redirect()->back();
     }
 }
