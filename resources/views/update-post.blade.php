@@ -28,7 +28,7 @@
                 @endif
                 <input id="image1" type="file" accept="image/*" class="w-full py-1 border hidden" name="image1">
                 <input id="image2" type="file" accept="image/*" class="w-full py-1 border hidden" name="image2">
-                <button class="px-8 py-2 bg-blue-700 text-white w-fit">Update</button>
+                <button class="px-8 py-2 bg-blue-700 text-white w-fit">Update Post</button>
             </form>
         </div>
     </div>
