@@ -71,6 +71,16 @@ class PostController extends Controller
     public function edit(string $id)
     {
         //
+        try{
+
+        
+       $post =  Post::findOrFail($id);
+       $post->load('images');
+       return view('update-post')->with('post', $post);
+        }
+        catch(Exception $err){
+            echo $err->getMessage();
+        }
     }
 
     /**
@@ -78,7 +88,37 @@ class PostController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $request->validate([
+            "title"=> "required|string",
+            "body"=> "required|string",
+            "image1"=> "nullable|image|mimes:png,jpg,jpeg,svg,gif",
+            "image2"=> "nullable|image|mimes:png,jpg,jpeg,svg,gif",
+        ]);
+      $post =   Post::findOrFail($id);
+      $post->load('images');
+      $post->update([
+        "title"=> $request->title,
+        "body"=>  $request->body
+      ]);
+
+      if($request->hasFile('image1') && $request->hasFile('image2')){
+       $image1path = null;
+       $image2path = null;    
+      foreach($post->images as $image){
+            Storage::disk('public')->delete($image->path);
+          }
+        $image1path =   $request->file('image1')->store('images', 'public');
+        $image2path =   $request->file('image2')->store('images', 'public');
+       
+        $images =  $post->images;
+        $images[0]->update([
+            "path"=> $image1path,
+        ]);
+        $images[1]->update([
+            "path"=> $image2path
+        ]);
+      }
+      return redirect('/posts');
     }
 
     /**

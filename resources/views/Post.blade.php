@@ -23,6 +23,8 @@
                 <th class="border py-2 text-center">Post Description</th>
                 <th class="border py-2 text-center">Image 1</th>
                 <th class="border py-2 text-center">Image 2</th>
+                <th class="border py-2 text-center">Update</th>
+
                 <th class="border py-2 text-center">Delete</th>
                 
             </tr>
@@ -36,6 +38,9 @@
                             <img src="{{'storage/'. $image->path }}" class="h-32 w-full object-cover" alt="">
                         </td>
                     @endforeach
+                    <td class="py-1 border">
+                        <a href="{{ 'update-post/'.$post->id }}" class="py-2 px-5 bg-purple-600 text-white rounded-md">Update</a>
+                    </td>
                     <td>
                         <form action="{{ URL('delete', $post->id) }}" method="post"
                         onsubmit="return confirm('Are you sure you want to delete this post?')"
