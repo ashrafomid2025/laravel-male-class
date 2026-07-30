@@ -16,7 +16,7 @@
             <form enctype="multipart/form-data" action="{{ URL('edit-post',$post->id ) }}" class="flex w-full flex-col items-center gap-3.5" method="post">
                 @csrf
                 @method('PUT')
-                <input name="title" value="{{ $post->title }}" type="text" class="border focus:outline-0 py-1.5 w-full">
+                <input name="title"  value="{{ $post->title }}" type="text" class="border focus:outline-0 py-1.5 w-full">
                 <textarea  name="body" class="h-44 w-full resize-none border focus:outline-0">{{ $post->body }}</textarea>
                 @if(count($post->images)>0 )
                 <div class="w-full grid grid-cols-2 relative gap-4" id="image-container">
@@ -28,7 +28,7 @@
                 @endif
                 <input id="image1" type="file" accept="image/*" class="w-full py-1 border hidden" name="image1">
                 <input id="image2" type="file" accept="image/*" class="w-full py-1 border hidden" name="image2">
-                <button class="px-8 py-2 bg-blue-700 text-white w-fit">Update</button>
+                <button class="px-8 py-2 bg-blue-700 text-white w-fit">Update post</button>
             </form>
         </div>
     </div>
